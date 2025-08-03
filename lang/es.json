@@ -1,0 +1,561 @@
+{
+  "bot": {
+    "welcome_message": "Hola! Soy un bot de PHP. Usa cualquiera de estos prefijos para comandos: {prefixes}\nEjemplo: /help, .help, !help",
+    "starting": "Bot iniciado - Escuchando mensajes...",
+    "stop_instruction": "Presiona Ctrl+C para detener el bot",
+    "plugins_loaded": "Plugins cargados: {count} comandos disponibles",
+    "plugin_loaded": "Plugin cargado: /{command}",
+    "message_received": "Mensaje recibido de @{username} ({userId}): {text}",
+    "command_not_found": "❌ Comando no encontrado: /{command}\nUsa /help para ver comandos disponibles.",
+    "command_error": "❌ Error ejecutando el comando /{command}",
+    "api_error": "Error en API request: HTTP {code}",
+    "keyboards_loaded": "Keyboards cargados desde JSON: {count} keyboards disponibles",
+    "keyboard_not_found": "Keyboard no encontrado: {name}",
+    "callbacks_loaded": "Callbacks cargados: {count} callbacks disponibles",
+    "callback_loaded": "Callback cargado: {name}",
+    "callback_not_found": "Callback no encontrado: {name}",
+    "callback_received": "Callback recibido de @{username}: {data}"
+  },
+  "commands": {
+    "start": {
+      "welcome_title": "Bienvenido Eonx Bot",
+      "location": "Madrid, España",
+      "greeting": "[🇪🇸] Hola @{username} Bienvenido a Eonx Telegram Bot, las puertas de enlace, las herramientas y las funciones se agregan constantemente, para saber que mis diferentes comandos usan los botones que se muestran aquí:",
+      "separator": "━━━━━━━━━━━━━",
+      "status": "Api Bot El estado es: Online ✅ | Eonx Api ¡Está en línea!!",
+      "log_message": "Usuario @{username} inició el bot"
+    },
+    "help": {
+      "title": "📚 Ayuda del Bot PHP",
+      "available_commands": "🤖 <b>Comandos disponibles:</b>",
+      "commands_list": {
+        "/start": "Inicia el bot y muestra mensaje de bienvenida",
+        "/help": "Muestra esta lista de comandos",
+        "/example": "Comando de ejemplo que muestra cómo crear plugins"
+      },
+      "technical_info": "🔧 <b>Información técnica:</b>",
+      "tech_details": [
+        "• Bot desarrollado en PHP",
+        "• Ejecutándose localmente",
+        "• Sistema de plugins modular",
+        "• Versión: {version}"
+      ],
+      "prefixes_title": "🎯 <b>Prefijos de comandos:</b>",
+      "prefixes_description": "Puedes usar cualquiera de estos: <code>{prefixes}</code>",
+      "prefixes_example": "Ejemplo: <code>/start</code>, <code>.start</code>, <code>!start</code>",
+      "how_to_create": "💡 <b>¿Cómo crear nuevos comandos?</b>",
+      "creation_steps": [
+        "1. Crea un archivo PHP en plugins/user/",
+        "2. Retorna un array con 'command' y 'execute'",
+        "3. Añade el comando a enabled_commands en config.php"
+      ],
+      "need_help": "📞 <b>¿Necesitas ayuda?</b>",
+      "help_footer": "Revisa el código fuente o usa cualquier prefijo + example para ver un ejemplo completo.",
+      "log_message": "Usuario @{username} solicitó ayuda"
+    },
+    "example": {
+      "title": "🎯 <b>Comando Example ejecutado!</b>",
+      "user_info": "👤 <b>Usuario:</b> @{username}",
+      "chat_id": "💬 <b>Chat ID:</b> {chatId}",
+      "user_message": "📝 <b>Tu mensaje:</b> {userText}",
+      "no_message": "📝 <b>Mensaje:</b> No enviaste texto adicional",
+      "technical_info": "🔧 <b>Información técnica:</b>",
+      "tech_details": [
+        "• Este es un plugin de ejemplo",
+        "• Puedes crear más plugins en plugins/user/",
+        "• Cada plugin debe retornar un array con 'command' y 'execute'"
+      ],
+      "log_message": "Comando /example ejecutado por @{username}"
+    },
+    "info": {
+      "loading_message": "Get DB info, please wait...",
+      "title": "<b><i>{bot_name} / Get info. [☁️]</i></b>",
+      "separator": "<b><i>━━━━━━━━━</i></b>",
+      "user_info_title": "<b><i>[⌥] User Info:</i></b>",
+      "username": "<b><i>Username: <code>{username}</code></i></b>",
+      "user_id": "<b><i>ID: <code>{userId}</code></i></b>",
+      "db_info_title": "<b><i>[⌥] DB Info:</i></b>",
+      "condition": "<b><i>[•] Condition: <code>[{role}]</code> | [•] Spam: <code>{spam}</code></i></b>",
+      "expiration_plan": "<b><i>[•] Expiration Plan: <code>{plan}</code></i></b>",
+      "bans_credits": "<b><i>[•] Bans: <code>[{ban_status}]</code> | [•] Credits: <code>{credits}</code></i></b>",
+      "p2p_rank": "<b><i>[•] Rango P2P commerce: <code>{rank}</code> [⚙️]</i></b>",
+      "p2p_transactions": "<b><i>[•] Transacciones P2P commerce: <code>{transactions}</code></i></b>",
+      "extra_percentage": "<b><i>[•] Porcentaje extra de dias: <code>{percentage}%</code> [Aprovechar!]</i></b>",
+      "bot_by": "<code>Bot by: {bot_username} 🌥</code>",
+      "log_message": "Usuario @{username} consultó su información"
+    }
+  },
+  "callbacks": {
+    "gates_charge": {
+      "title": "<b>[ϟ] Onyx gateways online | Charge Gateways  [P: {page} | {total}]</b>",
+      "separator": "━━━━━━━━━━━━",
+      "gateways": {
+        "page_1": [
+          {
+            "name": "Payflow",
+            "format": "$co card|month|year|cvv",
+            "amount": "$12",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_2": [
+          {
+            "name": "Stripe Charge",
+            "format": "$str card|month|year|cvv",
+            "amount": "$5",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Square Charge",
+            "format": "$sq card|month|year|cvv",
+            "amount": "$8",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Authorize.Net",
+            "format": "$auth card|month|year|cvv",
+            "amount": "$15",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Worldpay",
+            "format": "$wp card|month|year|cvv",
+            "amount": "$10",
+            "condition": "Mant! ⚠️",
+            "comment": "No comments added!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_3": [
+          {
+            "name": "Custom Shopify Gate",
+            "format": "$api card|month|year|cvv",
+            "amount": "Undefined",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Braintree",
+            "format": "$kill card|month|year|cvv",
+            "amount": "$100",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Moneris",
+            "format": "$w card|month|year|cvv",
+            "amount": "$10",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Braintree AVS",
+            "format": "$can card|month|year|cvv",
+            "amount": "$15",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Adyen",
+            "format": "$fx card|month|year|cvv",
+            "amount": "$8",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Braintree_AVS",
+            "format": "$vn card|month|year|cvv",
+            "amount": "$10",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Recurly",
+            "format": "$god card|month|year|cvv",
+            "amount": "$9",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Adyen AVS",
+            "format": "$jp card|month|year|cvv",
+            "amount": "$1",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "PayPal",
+            "format": "$pp card|month|year|cvv",
+            "amount": "$0.01",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Shopify B3",
+            "format": "$suv card|month|year|cvv",
+            "amount": "$12",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Braintree",
+            "format": "$b3 card|month|year|cvv",
+            "amount": "$12",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ]
+      },
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió a Charge Gateways"
+    },
+    "gateways": {
+      "title": "<b>Welcome to Onyx / Onyx gateways Online</b>",
+      "separator": "━━━━━━━━━━━━",
+      "gates_cmds": "<b>Gates CMDS:</b>  <code>100 Api Gates!</code> ✅",
+      "gates_info": "<b>Gates auth:</b> <code>31</code>     |    <b>Gates Charge:</b> <code>37</code>\n<b>Gates CCN (Auth & Charge):</b> <code>28</code>  |    <b>Gates Mass Checking:</b> <code>4</code>",
+      "select_message": "<b>Select the type of gate you want for your use!</b>",
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió al menú de Gateways"
+    },
+    "gates_auth": {
+      "title": "<b>[ϟ] Onyx gateways online | Auth Gateways  [P: {page} | {total}]</b>",
+      "separator": "━━━━━━━━━━━━",
+      "gateways": {
+        "page_1": [
+          {
+            "name": "Onyx Auth",
+            "format": "$au card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Payflow_Auth",
+            "format": "$mix card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Braintree",
+            "format": "$rex card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Spreedly",
+            "format": "$mar card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_2": [
+          {
+            "name": "Adyen Auth",
+            "format": "$ye card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Auto Braintree Auth Custom",
+            "format": "$an card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Auto Payflow Auth Custom",
+            "format": "$pfw card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "PFW Braintree",
+            "format": "$pax card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Adyen",
+            "format": "$mig card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_3": [
+          {
+            "name": "Stripe",
+            "format": "$cx card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Zuora + Stripe",
+            "format": "$be card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Payflow Auth AVS",
+            "format": "$lol card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Payflow AVS",
+            "format": "$cvv card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_4": [
+          {
+            "name": "Bradescard Balance Check (Ccs)",
+            "format": "$avs card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Please only check ccs in this gate.",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Recurly",
+            "format": "$sa card|month|year|cvv",
+            "condition": "Mant! ⚠️",
+            "comment": "No comments added!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Adyen",
+            "format": "$ax card|month|year|cvv",
+            "condition": "Mant! ⚠️",
+            "comment": "No comments added!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Braintree_AVS",
+            "format": "$ch card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_5": [
+          {
+            "name": "Braintree AVS",
+            "format": "$ba card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Recurly_Trials",
+            "format": "$wa card|month|year|cvv",
+            "condition": "Mant! ⚠️",
+            "comment": "No comments added!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Adyen AVS",
+            "format": "$of card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Chargify Braintree",
+            "format": "$sp card|month|year|cvv",
+            "condition": "Mant! ⚠️",
+            "comment": "No comments added!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Spreedly AVS",
+            "format": "$pi card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          }
+        ],
+        "page_6": [
+          {
+            "name": "Amex AVS",
+            "format": "$tech card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Premium-Plan"
+          },
+          {
+            "name": "Braintree_Moneris",
+            "format": "$pe card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Payflow",
+            "format": "$fz card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Chase",
+            "format": "$onyx card|month|year|cvv",
+            "condition": "Mant! ⚠️",
+            "comment": "No comments added!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Payflow",
+            "format": "$cat card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          }
+        ],
+        "page_7": [
+          {
+            "name": "Adyen_EC",
+            "format": "$es card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Yith_Braintree",
+            "format": "$va card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          },
+          {
+            "name": "Ali Gate (Spreedly)",
+            "format": "$ali card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Payeezy",
+            "format": "$le card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "VIP-Plan"
+          },
+          {
+            "name": "Unknown",
+            "format": "$you card|month|year|cvv",
+            "condition": "ON! ✅",
+            "comment": "Online API Gate!",
+            "type": "Free-Plan"
+          }
+        ]
+      },
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió a Auth Gateways"
+    },
+    "herramientas": {
+      "title": "🛠️ <b>Herramientas - Tools</b>",
+      "description": "🔧 Herramientas disponibles para el bot:",
+      "list": [
+        "• Generador de Códigos",
+        "• Validador de Tarjetas",
+        "• Checker de BINs",
+        "• Proxy Checker",
+        "• IP Lookup"
+      ],
+      "status": "⚡ Estado: <b>Operativo</b> ✅",
+      "last_update": "🔄 Última actualización: {datetime}",
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió a Herramientas"
+    },
+    "informacion": {
+      "title": "ℹ️ <b>Información del Bot</b>",
+      "bot_name": "🤖 <b>Eonx Telegram Bot</b>",
+      "version": "📦 Versión: 1.0.0",
+      "language": "💻 Desarrollado en: PHP",
+      "environment": "🌐 Ejecutándose: Localmente",
+      "features_title": "👨‍💻 <b>Características:</b>",
+      "features": [
+        "• Sistema de plugins modular",
+        "• Soporte multiidioma",
+        "• Callbacks organizados",
+        "• Múltiples prefijos de comandos"
+      ],
+      "creation_date": "📅 Fecha de creación: {date}",
+      "current_time": "⏰ Hora actual: {time}",
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió a Información"
+    },
+    "xcloud": {
+      "title": "☁️ <b>xCloud - Servicios en la Nube</b>",
+      "description": "🌐 Plataforma de servicios cloud integrada:",
+      "services_title": "📊 <b>Servicios disponibles:</b>",
+      "services": [
+        "• Almacenamiento en la nube",
+        "• Procesamiento distribuido",
+        "• APIs escalables",
+        "• Backup automático"
+      ],
+      "capacity": "💾 Capacidad: <b>Ilimitada</b>",
+      "security": "🔒 Seguridad: <b>Encriptación AES-256</b>",
+      "status": "📈 Estado: <b>Operativo</b> ✅",
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió a xCloud"
+    },
+    "xcommerce": {
+      "title": "🛒 <b>xCommerce - Plataforma E-commerce</b>",
+      "description": "💳 Sistema de comercio electrónico integrado:",
+      "features_title": "🏪 <b>Funcionalidades:</b>",
+      "features": [
+        "• Gestión de productos",
+        "• Procesamiento de pagos",
+        "• Inventario automático",
+        "• Analytics de ventas",
+        "• Multi-moneda"
+      ],
+      "commission": "💰 Comisión: <b>2.5%</b>",
+      "security": "🔐 Seguridad: <b>PCI DSS Compliant</b>",
+      "status": "📊 Estado: <b>Activo</b> ✅",
+      "callback_response": "",
+      "log_message": "Usuario @{username} accedió a xCommerce"
+    },
+    "cerrar": {
+      "callback_response": "",
+      "log_message": "Usuario @{username} cerró el mensaje"
+    },
+    "back_to_start": {
+      "callback_response": "",
+      "log_message": "Usuario @{username} volvió al inicio"
+    }
+  }
+}

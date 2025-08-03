@@ -1,0 +1,173 @@
+{
+  "main_menu": {
+    "inline_keyboard": [
+      [
+        {"text": "Gateways", "callback_data": "gateways"},
+        {"text": "Herramientas", "callback_data": "herramientas"},
+        {"text": "Información", "callback_data": "informacion"}
+      ],
+      [
+        {"text": "xCloud", "callback_data": "xcloud"},
+        {"text": "Cerrar", "callback_data": "cerrar"},
+        {"text": "xCommerce", "callback_data": "xcommerce"}
+      ]
+    ]
+  },
+  "back_button": {
+    "inline_keyboard": [
+      [
+        {"text": "Volver al inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "gateways_menu": {
+    "inline_keyboard": [
+      [
+        {"text": "Auth", "callback_data": "gates_auth"},
+        {"text": "Charge", "callback_data": "gates_charge"},
+        {"text": "CCN Gates", "callback_data": "gates_ccn"}
+      ],
+      [
+        {"text": "Verificación Masiva", "callback_data": "gates_mass"},
+        {"text": "Atrás", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "charge_page3": {
+    "inline_keyboard": [
+      [
+        {"text": "Atrás", "callback_data": "charge_page2"},
+        {"text": "Siguiente", "callback_data": "charge_page4"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_navigation": {
+    "inline_keyboard": [
+      [
+        {"text": "Siguiente", "callback_data": "auth_next"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_navigation_page2": {
+    "inline_keyboard": [
+      [
+        {"text": "Anterior", "callback_data": "gates_auth"},
+        {"text": "Siguiente", "callback_data": "auth_page3"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_navigation_page3": {
+    "inline_keyboard": [
+      [
+        {"text": "Anterior", "callback_data": "auth_next"},
+        {"text": "Siguiente", "callback_data": "auth_page4"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_navigation_page4": {
+    "inline_keyboard": [
+      [
+        {"text": "Anterior", "callback_data": "auth_page3"},
+        {"text": "Siguiente", "callback_data": "auth_page5"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_navigation_page5": {
+    "inline_keyboard": [
+      [
+        {"text": "Anterior", "callback_data": "auth_page4"},
+        {"text": "Siguiente", "callback_data": "auth_page6"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_page6": {
+    "inline_keyboard": [
+      [
+        {"text": "Anterior", "callback_data": "auth_page5"},
+        {"text": "Siguiente", "callback_data": "auth_page7"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "auth_page7": {
+    "inline_keyboard": [
+      [
+        {"text": "Anterior", "callback_data": "auth_page6"}
+      ],
+      [
+        {"text": "Atrás", "callback_data": "gateways"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "charge_navigation": {
+    "inline_keyboard": [
+      [
+        {"text": "Atrás", "callback_data": "gateways"},
+        {"text": "Siguiente", "callback_data": "charge_next"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "charge_navigation_page2": {
+    "inline_keyboard": [
+      [
+        {"text": "Atrás", "callback_data": "gates_charge"},
+        {"text": "Siguiente", "callback_data": "charge_page3"}
+      ],
+      [
+        {"text": "Inicio", "callback_data": "back_to_start"}
+      ]
+    ]
+  },
+  "info_buttons": {
+    "inline_keyboard": [
+      [
+        {"text": "BOT CHANNEL ☁️", "url": "https://t.me/OX_Updates"},
+        {"text": "BUY {bot_name} 💰", "url": "https://t.me/vNoxz19"}
+      ]
+    ]
+  }
+}
